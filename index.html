@@ -181,7 +181,7 @@ footer{padding:44px 0 36px;font-family:var(--mono);font-size:12px;color:var(--fa
       <a class="btn" id="mail" href="mailto:wjdgns0934@gmail.com" data-mail="wjdgns0934@gmail.com">이메일 복사</a>
     </div>
   </div>
-  <div class="photo"><div><img src="KakaoTalk_261206_194204.jpg" width="354" height="472" alt="이정훈 사진"></div></div>
+  <div class="photo"><div><img src="photo.jpg" width="354" height="472" alt="이정훈 사진"></div></div>
 </header>
 
 <section id="projects">
@@ -212,7 +212,7 @@ footer{padding:44px 0 36px;font-family:var(--mono);font-size:12px;color:var(--fa
     <div class="pas">
       <div><span class="eyebrow">Problem</span><p>여러 종목에 나눠 담아도 같이 움직이는 종목이면 위험은 한곳에 몰림. 개인 투자자는 그 크기를 알기 어려움</p></div>
       <div><span class="eyebrow">Approach</span><p>지수 ETF로 시장 전체를 담고 쏠림 탐지·변동성 추정·비중 조절을 더한 DiVER를 설계</p></div>
-      <div class="res"><span class="eyebrow">Result</span><p>6.9년 시뮬레이션 27개 조건 모두 변동성과 최대 낙폭이 KODEX 200·SPY보다 작음</p></div>
+      <div class="res"><span class="eyebrow">Result</span><p>6.9년 시뮬레이션 12개 조건 모두 변동성과 최대 낙폭이 KODEX 200·SPY는 물론 조정하지 않은 경우보다 작음</p></div>
     </div>
     <div class="p-body">
       <div>
@@ -228,7 +228,7 @@ footer{padding:44px 0 36px;font-family:var(--mono);font-size:12px;color:var(--fa
         <div class="viz sim">
           <p class="eyebrow ko">DiVER 조정안을 6.9년 따랐다면</p>
           <div id="sim"></div>
-          <p class="cap">2020.01 – 2026.12. DiVER는 27개 조건(성향 3 × 금액 3 × 점검 주기 3) 중 가장 나쁜 값입니다. 채권·현금을 섞은 구성이라 주식 100%인 지수보다 덜 흔들리는 대신, 수익률은 27개 모두 KODEX 200보다 낮았습니다. 거래 비용·배당은 넣지 않았고, 현재 상장 종목만 써서 실제보다 좋게 나올 수 있습니다.</p>
+          <p class="cap">2020.01 – 2026.12. DiVER는 12개 조건(성향 3 × 금액 2 × 점검 주기 2) 중 가장 나쁜 값입니다. 채권·현금을 섞은 구성이라 주식 100%인 지수보다 덜 흔들리는 대신, 수익률은 12개 모두 두 지수보다 낮았습니다. 거래 비용·배당은 넣지 않았고, 현재 상장 종목만 써서 실제보다 좋게 나올 수 있습니다.</p>
         </div>
       </div>
     </div>
@@ -236,9 +236,9 @@ footer{padding:44px 0 36px;font-family:var(--mono);font-size:12px;color:var(--fa
       <p class="eyebrow ko">DiVER를 검증하고 바꾼 것</p>
       <div class="real">
         <ul class="facts ko">
-          <li><span class="mono">문제</span><span>추천 점수 1등을 고르던 첫 규칙은 27개 조건 중 26개에서 지수 ETF로 채운 쪽보다 수익률이 낮았음</span></li>
-          <li><span class="mono">변경</span><span>묶음마다 시가총액이 가장 큰 종목을 고르고, 변동성이 낮을수록 많이 담도록 수정</span></li>
-          <li><span class="mono">결과</span><span>27개 모두 변동성과 낙폭이 줄고, 지수 ETF 쪽보다 수익률이 높은 조건이 1개 → 24개로 늘어남</span></li>
+          <li><span class="mono">문제</span><span>주식을 묶음마다 시가총액 1위 종목으로만 채우던 규칙은 지수 ETF로 채운 쪽보다 위험 대비 수익이 낮았음</span></li>
+          <li><span class="mono">변경</span><span>지수 ETF를 70% 담고, 나머지 30%만 묶음별 대표 종목에 위험이 고르게 나뉘도록 배분(ERC). 여러 종목을 사기 어려운 소액은 지수 ETF만 사용</span></li>
+          <li><span class="mono">결과</span><span>2017 – 2025년을 3년씩 나눈 세 구간 평균에서, 세 성향 모두 위험 대비 수익이 약 1.5배로 높아짐</span></li>
         </ul>
         <div class="sim" id="rule"></div>
       </div>
@@ -404,9 +404,9 @@ show('bar');
 
 document.getElementById('real').innerHTML=[.914,.909,.913,.911].map((v,i)=>`<div class="row${i==3?' q':''}"><span>${M[i]}</span><i style="width:${((v-.85)/.15*100).toFixed(1)}%"></i><em>${v.toFixed(3)}</em></div>`).join('')+'<small>10회 평균 코사인 유사도 · 막대는 0.85부터 시작</small>';
 
-document.getElementById('sim').innerHTML=[['연 변동성',[16.1,21.1,30.5],32],['최대 낙폭',[22.8,30.0,50.5],52]].map(([g,v,mx])=>`<div class="grp">${g} <span style="font-weight:400;color:${TXT}">· 짧을수록 좋음</span></div>`+['DiVER 최악','SPY','KODEX 200'].map((n,i)=>`<div class="row${i==0?' q':''}"><span>${n}</span><i style="width:${(v[i]/mx*100).toFixed(1)}%"></i><em>${g=='최대 낙폭'?'−':''}${v[i].toFixed(1)}%</em></div>`).join('')).join('');
+document.getElementById('sim').innerHTML=[['연 변동성',[15.3,21.1,30.5],32],['최대 낙폭',[27.8,30.0,50.5],52]].map(([g,v,mx])=>`<div class="grp">${g} <span style="font-weight:400;color:${TXT}">· 짧을수록 좋음</span></div>`+['DiVER 최악','SPY','KODEX 200'].map((n,i)=>`<div class="row${i==0?' q':''}"><span>${n}</span><i style="width:${(v[i]/mx*100).toFixed(1)}%"></i><em>${g=='최대 낙폭'?'−':''}${v[i].toFixed(1)}%</em></div>`).join('')).join('');
 
-document.getElementById('rule').innerHTML=[['안정형',[12.3,8.9]],['중립형',[23.6,15.6]],['공격형',[33.0,21.6]]].map(([g,v])=>`<div class="grp">${g}</div>`+['바꾸기 전','바꾼 뒤'].map((n,i)=>`<div class="row${i?' q':''}"><span>${n}</span><i style="width:${(v[i]/35*100).toFixed(1)}%"></i><em>−${v[i].toFixed(1)}%</em></div>`).join('')).join('')+'<small>최대 낙폭 · 1,000만 원, 2개월 점검 · 짧을수록 좋음</small>';
+document.getElementById('rule').innerHTML=[['안정형',[2.79,4.14]],['중립형',[2.86,4.19]],['공격형',[2.69,4.29]]].map(([g,v])=>`<div class="grp">${g}</div>`+['바꾸기 전','바꾼 뒤'].map((n,i)=>`<div class="row${i?' q':''}"><span>${n}</span><i style="width:${(v[i]/4.5*100).toFixed(1)}%"></i><em>${v[i].toFixed(2)}</em></div>`).join('')).join('')+'<small>위험 대비 수익(3년 수익률 ÷ 연 변동성) · 5,000만 원, 거래 비용 0.25% 반영 · 길수록 좋음</small>';
 
 const mail=document.getElementById('mail'),toast=document.getElementById('toast');
 mail.addEventListener('click',e=>{
