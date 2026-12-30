@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이정훈 · 데이터 분석 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ec;--card:#fffdf9;--ink:#1d2521;--mute:#5f6862;--faint:#8b928d;--line:#e3dfd4;--acc:#0e7c66;--acc-d:#0a5d4d;--acc-soft:#e2f0eb;--gray:#cfd3cf;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.eyebrow.ko,.facts.ko .mono{font-family:inherit;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.chip{display:inline-block;font-size:12.5px;line-height:1;padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#3f4843;white-space:nowrap}
+.chip.g{background:var(--acc-soft);border-color:transparent;color:var(--acc-d);font-weight:500}
+
+/* 상단 */
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.top .mono{font-size:13px;color:var(--mute)}
+.top nav{display:flex;gap:18px;font-size:14px}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--acc)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:36px 0 34px}
+.hero h1.name{font-size:clamp(40px,6vw,60px);line-height:1.1;letter-spacing:-1.5px;font-weight:700;margin:14px 0 22px}
+.badges{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--card);width:fit-content;max-width:100%}
+.badges li{padding:12px 20px;border-left:1px solid var(--line);font-size:15px;font-weight:500}
+.badges li:first-child{border-left:0}
+.badges span{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--faint);margin-bottom:2px}
+.badges b{font-family:var(--mono);font-size:18px;color:var(--acc);font-weight:600}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:10px;font:500 14px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.main{background:var(--ink);color:#fff}
+.btn:hover{border-color:var(--acc);color:var(--acc)}.btn.main:hover{background:var(--acc);color:#fff}
+.btn:focus-visible,.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.photo{position:relative;width:180px;height:216px}
+.photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:16px;background:var(--acc)}
+.photo div{position:relative;height:100%;border-radius:16px;background:#e9e6dd;display:grid;place-items:center;overflow:hidden;font-size:56px;font-weight:700;color:var(--faint)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+
+
+/* 섹션 */
+section{padding-top:56px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-h h2{font-size:24px;letter-spacing:-.4px}
+.sec-h .mono{font-size:13px;color:var(--faint)}
+
+.proj{padding:30px 32px;margin-bottom:18px}
+.p-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;align-items:start}
+.num{font-family:var(--mono);font-size:40px;font-weight:600;line-height:1;color:var(--acc)}
+.p-head h3{font-size:22px;line-height:1.35;letter-spacing:-.3px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sum{font-size:15.5px;color:#3f4843;margin-top:12px}
+
+.links{display:flex;gap:16px;margin-top:10px;font-size:14px;font-weight:500}
+.links a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:22px}
+.intro figure{margin:0}
+.intro img{display:block;width:100%;height:auto;aspect-ratio:16/10;border:1px solid var(--line);border-radius:12px;background:#eceae3}
+.intro figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.intro h4{margin:0 0 12px;font-size:17px;line-height:1.4}
+.intro dl{margin:0;display:grid;gap:10px}
+.intro dt{font-size:14px;font-weight:700;color:var(--acc-d)}
+.intro dd{margin:0;font-size:14px;color:#3f4843}
+.sim .grp{font-size:13px;font-weight:700;margin:10px 0 2px}
+.sim .row{display:grid;grid-template-columns:6.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:13px;margin:4px 0}
+.sim i{display:block;height:10px;border-radius:2px;background:var(--gray)}
+.sim .q i{background:var(--acc)}.sim .q{font-weight:700}
+.sim small{display:block;font-size:12px;color:var(--faint);margin-top:8px}
+.sim em{font-style:normal;text-align:right;font-family:var(--mono);font-size:12.5px}
+.pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pas>div{padding:16px 18px;border-left:1px solid var(--line)}
+.pas>div:first-child{border-left:0}
+.pas .res{background:var(--acc-soft);border-left-color:transparent}
+.pas .eyebrow{display:block;margin-bottom:6px}
+.pas .res .eyebrow{color:var(--acc-d)}
+.pas p{font-size:14px}
+.pas .res p{font-weight:500;color:var(--acc-d)}
+
+.p-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;margin-top:26px}
+.p-body.one{grid-template-columns:minmax(0,1fr)}
+.tasks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:16px}
+.tasks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.tasks .ck{width:22px;height:22px;border-radius:6px;background:var(--acc);color:#fff;display:grid;place-items:center;margin-top:1px}
+.tasks b{font-size:15px}
+.tasks p{font-size:14px;color:#3f4843;margin:2px 0 6px}
+.tasks .chips{display:flex;flex-wrap:wrap;gap:5px}
+.p-body.one .tasks{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+
+.viz{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px 12px}
+.tabs{display:flex;gap:4px;background:#f1efe8;border-radius:9px;padding:3px;margin-bottom:10px}
+.tabs button{flex:1;border:0;background:transparent;font:500 13px/1 inherit;font-family:inherit;color:var(--mute);padding:9px 6px;border-radius:7px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.viz svg{width:100%;height:auto;display:block}
+.viz .cap{font-size:13px;color:var(--mute);margin-top:6px;min-height:2.6em}
+
+.sub-real{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+.real{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:12px;align-items:start}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.facts li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px}
+.facts .mono{font-size:12px;color:var(--acc);padding-top:2px}
+.bars .row{display:grid;grid-template-columns:5.8em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.bars i{display:block;height:10px;border-radius:2px;background:var(--gray)}
+.bars .q i{background:var(--acc)}.bars .q{font-weight:700}
+.bars em{font-style:normal;text-align:right;font-family:var(--mono);font-size:12.5px}
+.bars small{display:block;font-size:12px;color:var(--faint);margin-top:8px}
+
+/* 하단 */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.duo .card{padding:26px 28px}
+.duo h3{font-size:16px;margin-bottom:16px}
+.sk{display:grid;gap:16px}
+.sk p{font-size:13px;color:var(--mute);margin-bottom:7px}
+.sk div div{display:flex;flex-wrap:wrap;gap:6px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 16px 26px;font-size:14px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--acc)}
+.tl li.on::before{background:var(--acc)}
+.tl time{display:block;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.h-cert{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.certs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.certs li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;padding-left:26px;position:relative}
+.certs li::before{content:"✓";position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:4px;background:var(--acc);color:#fff;font-size:11px;line-height:16px;text-align:center}
+.certs span{font-size:12.5px;color:var(--faint);text-align:right}
+footer{padding:44px 0 36px;font-family:var(--mono);font-size:12px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+
+@media(max-width:880px){
+  .p-body,.real,.duo,.intro{grid-template-columns:minmax(0,1fr)}
+  .p-body.one .tasks{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .top nav{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:16px}
+  .photo{width:120px;height:144px;order:-1}
+  .photo::before{inset:10px -10px -10px 10px}
+  .proj{padding:24px 20px}
+  .num{font-size:30px}
+  .p-head{gap:0 14px}
+  .p-head h3{font-size:19px}
+  .pas{grid-template-columns:minmax(0,1fr)}
+  .pas>div{border-left:0;border-top:1px solid var(--line)}
+  .pas>div:first-child{border-top:0}
+  .duo .card{padding:22px 20px}
+  .badges{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .badges li{padding:10px 14px;font-size:14px}
+  .badges li:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+  .badges li:nth-child(2){border-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <span class="mono">LEE JEONGHOON / PORTFOLIO</span>
+  <nav aria-label="바로가기"><a href="#projects">프로젝트</a><a href="#skills">기술·학력</a></nav>
+</div>
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">Data · Python · Statistics</p>
+    <h1 class="name">이정훈</h1>
+    <ul class="badges">
+      <li><span>학력</span>부산대학교 통계학 석사</li>
+      <li><span>SW 역량테스트</span><b>A+</b></li>
+      <li><span>주력 언어</span><b>Python</b></li>
+    </ul>
+    <div class="btns">
+      <a class="btn main" href="https://github.com/jhlee0934" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" id="mail" href="mailto:wjdgns0934@gmail.com" data-mail="wjdgns0934@gmail.com">이메일 복사</a>
+    </div>
+  </div>
+  <div class="photo"><div><img src="KakaoTalk_261206_194204.jpg" width="354" height="472" alt="이정훈 사진"></div></div>
+</header>
+
+<section id="projects">
+  <div class="sec-h"><h2>프로젝트</h2><span class="mono">03</span></div>
+
+  <!-- 01 -->
+  <article class="card proj">
+    <div class="p-head">
+      <span class="num">01</span>
+      <div>
+        <h3>파고 PAGO · DiVER 기반 포트폴리오 위험 관리 서비스</h3>
+        <div class="meta"><span class="chip g">SSAFY 관통 프로젝트</span><span class="chip">2인 팀</span><span class="chip">2026.11 – 2026.12</span></div>
+        <p class="sum">한·미 주식과 ETF를 담은 포트폴리오가 앞으로 20거래일 동안 얼마나 흔들릴지 추정하고, 분산 보완 시스템 DiVER로 진단부터 조정, 점검까지 돕는 웹 서비스입니다.</p>
+        <div class="links"><a href="https://github.com/jhlee0934/ssafy_1_final" target="_blank" rel="noopener">GitHub 저장소 ↗</a><a href="https://pago.dpdns.org" target="_blank" rel="noopener">서비스 ↗</a></div>
+      </div>
+    </div>
+    <div class="intro">
+      <figure><picture><source srcset="https://raw.githubusercontent.com/jhlee0934/ssafy_1_final/master/docs/images/portfolio.png" media="(prefers-reduced-motion: reduce)"><img src="pago.gif" width="960" height="600" alt="파고 화면 세 가지: 보유 종목 트리맵, 지수와의 낙폭 비교, 종목 묶음 지도"></picture><figcaption>트리맵 → 낙폭 비교 → 종목 묶음 지도</figcaption></figure>
+      <div>
+        <h4>DiVER · 변동성 기반 분산 보완 시스템</h4>
+        <dl>
+          <div><dt>쏠림 탐지</dt><dd>같이 움직이는 종목을 묶어 한 묶음에 몰린 비중을 찾음</dd></div>
+          <div><dt>변동성 추정</dt><dd>앞으로 20거래일의 변동성을 추정해 예상 손실을 원화로 계산</dd></div>
+          <div><dt>비중 조절</dt><dd>시장 심리에 따라 주식 비율을 최대 10%p 조정하고, 나머지는 채권과 현금으로 배분</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="pas">
+      <div><span class="eyebrow">Problem</span><p>여러 종목에 나눠 담아도 같이 움직이는 종목이면 위험은 한곳에 몰림. 개인 투자자는 그 크기를 알기 어려움</p></div>
+      <div><span class="eyebrow">Approach</span><p>지수 ETF로 시장 전체를 담고 쏠림 탐지·변동성 추정·비중 조절을 더한 DiVER를 설계</p></div>
+      <div class="res"><span class="eyebrow">Result</span><p>6.9년 시뮬레이션 27개 조건 모두 변동성과 최대 낙폭이 KODEX 200·SPY보다 작음</p></div>
+    </div>
+    <div class="p-body">
+      <div>
+        <p class="eyebrow">What I did</p>
+        <ul class="tasks">
+          <li><span class="ck">✓</span><div><b>진단 · 예상 손실과 종목 군집</b><p>종목 위험 점수와 포트폴리오 예상 손실을 계산하고, 시장 영향을 뺀 편상관으로 한·미 종목을 함께 묶음</p><div class="chips"><span class="chip">Spark</span><span class="chip">Django</span><span class="chip">편상관</span></div></div></li>
+          <li><span class="ck">✓</span><div><b>조정 · 4단계 조정안</b><p>비율 맞추기 → 집중 완화 → 위험 종목 경고 → 변동성 점검 순서로 바꿀 수량을 계산하는 API 구현</p><div class="chips"><span class="chip">Python</span><span class="chip">Django</span></div></div></li>
+          <li><span class="ck">✓</span><div><b>지켜보기 · 실시간 알림</b><p>체결가를 Kafka로 받아 Flink가 급변과 손절선 도달을 감지하고, 새 공시와 함께 WebSocket으로 전달</p><div class="chips"><span class="chip">Kafka</span><span class="chip">Flink</span><span class="chip">WebSocket</span></div></div></li>
+          <li><span class="ck">✓</span><div><b>검증 · 6.9년 시뮬레이션</b><p>점검일마다 그날까지의 자료로 추정·점수·군집을 다시 만들고, 서비스와 같은 조정안 함수로 실행</p><div class="chips"><span class="chip">백테스트</span><span class="chip">미래 정보 차단</span></div></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="viz sim">
+          <p class="eyebrow ko">DiVER 조정안을 6.9년 따랐다면</p>
+          <div id="sim"></div>
+          <p class="cap">2020.01 – 2026.12. DiVER는 27개 조건(성향 3 × 금액 3 × 점검 주기 3) 중 가장 나쁜 값입니다. 채권·현금을 섞은 구성이라 주식 100%인 지수보다 덜 흔들리는 대신, 수익률은 27개 모두 KODEX 200보다 낮았습니다. 거래 비용·배당은 넣지 않았고, 현재 상장 종목만 써서 실제보다 좋게 나올 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sub-real">
+      <p class="eyebrow ko">DiVER를 검증하고 바꾼 것</p>
+      <div class="real">
+        <ul class="facts ko">
+          <li><span class="mono">문제</span><span>추천 점수 1등을 고르던 첫 규칙은 27개 조건 중 26개에서 지수 ETF로 채운 쪽보다 수익률이 낮았음</span></li>
+          <li><span class="mono">변경</span><span>묶음마다 시가총액이 가장 큰 종목을 고르고, 변동성이 낮을수록 많이 담도록 수정</span></li>
+          <li><span class="mono">결과</span><span>27개 모두 변동성과 낙폭이 줄고, 지수 ETF 쪽보다 수익률이 높은 조건이 1개 → 24개로 늘어남</span></li>
+        </ul>
+        <div class="sim" id="rule"></div>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- 02 -->
+  <article class="card proj">
+    <div class="p-head">
+      <span class="num">02</span>
+      <div>
+        <h3>NBQ-NMF · 과산포 카운트 데이터를 위한 행렬 분해</h3>
+        <div class="meta"><span class="chip g">석사 학위논문</span><span class="chip">개인 연구</span><span class="chip">2024.04 – 2024.12</span></div>
+        <p class="sum">암 환자의 돌연변이 수 데이터에서 원인 패턴(시그니처)을 더 정확히 뽑아내는 방법을 제안하고, 기존 3가지 방법과 비교했습니다.</p>
+      </div>
+    </div>
+    <div class="pas">
+      <div><span class="eyebrow">Problem</span><p>돌연변이 수는 평균보다 분산이 커서 기존 포아송 방식으론 패턴이 부정확. 환자마다 모수를 두면 96개 값으로만 추정해 불안정</p></div>
+      <div><span class="eyebrow">Approach</span><p>변이 분산의 사분위로 환자를 4그룹으로 묶고, 그룹마다 과산포 모수 하나를 최대가능도로 추정</p></div>
+      <div class="res"><span class="eyebrow">Result</span><p>환자마다 흩어짐이 다른 조건에서 세 설정 모두 1위. 고르게 퍼진 패턴에서 0.641 → 0.743</p></div>
+    </div>
+    <div class="p-body">
+      <div>
+        <p class="eyebrow">What I did</p>
+        <ul class="tasks">
+          <li><span class="ck">✓</span><div><b>알고리즘 4종 직접 구현</b><p>P-NMF · NB-NMF · NBN-NMF · NBQ-NMF를 곱셈 업데이트 규칙부터 R로 작성</p><div class="chips"><span class="chip">R</span><span class="chip">MM 알고리즘</span></div></div></li>
+          <li><span class="ck">✓</span><div><b>모수 추정 방식 비교</b><p>Newton-Raphson, 베이지안, 업데이트 내 갱신 3가지를 시험하고 하나를 골라 적용</p><div class="chips"><span class="chip">Newton-Raphson</span><span class="chip">MLE</span></div></div></li>
+          <li><span class="ck">✓</span><div><b>시뮬레이션 설계·평가</b><p>실제 시그니처로 3개 설정 × 10개 조건 × 30개 데이터셋을 만들고 코사인 유사도로 평가</p><div class="chips"><span class="chip">COSMIC v3.4</span><span class="chip">시각화</span></div></div></li>
+        </ul>
+      </div>
+      <div class="viz">
+        <div class="tabs" role="tablist" aria-label="결과 그래프">
+          <button role="tab" aria-selected="true" data-k="bar">설정별 비교</button>
+          <button role="tab" aria-selected="false" data-k="line">흩어짐별 변화</button>
+          <button role="tab" aria-selected="false" data-k="sig">패턴 모양</button>
+        </div>
+        <svg id="viz" viewBox="0 0 520 250" role="img" aria-label="결과 그래프"></svg>
+        <p class="cap" id="cap"></p>
+      </div>
+    </div>
+    <div class="sub-real">
+      <p class="eyebrow">Real data · PCAWG 유방암 194 샘플</p>
+      <div class="real">
+        <ul class="facts">
+          <li><span class="mono">설정</span><span>선행연구(SUITOR)를 참고해 패턴 수 9개, 10회 반복 평균</span></li>
+          <li><span class="mono">평가</span><span>뽑아낸 패턴을 COSMIC 공식 시그니처와 짝지어 코사인 유사도 측정</span></li>
+          <li><span class="mono">해석</span><span>데이터의 흩어짐이 작아 네 방법 차이가 0.005 이내. 제안 방법이 이런 데이터에서도 기존만큼 안정적임을 확인</span></li>
+        </ul>
+        <div class="bars" id="real"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 03 -->
+  <article class="card proj">
+    <div class="p-head">
+      <span class="num">03</span>
+      <div>
+        <h3>하이퍼볼릭 거리 기반 그래프 군집화</h3>
+        <div class="meta"><span class="chip g">연구조교(RA)</span><span class="chip">2023.09 – 2024.02</span></div>
+        <p class="sum">계층 구조를 잘 담는 하이퍼볼릭 공간의 거리로 유사도를 만들면, 대칭 행렬 분해(SymNMF) 군집이 나아지는지 실험했습니다.</p>
+      </div>
+    </div>
+    <div class="pas">
+      <div><span class="eyebrow">Question</span><p>SymNMF는 유사도 행렬을 어떻게 만드느냐에 따라 군집 결과가 크게 달라짐</p></div>
+      <div><span class="eyebrow">Approach</span><p>데이터를 곡률 c인 푸앵카레 볼에 옮긴 뒤 하이퍼볼릭 거리로 유사도 행렬 생성</p></div>
+      <div class="res"><span class="eyebrow">Result</span><p>유사도 행렬이 원래와 거의 같아 차이가 작았음 → 고차원 비선형 데이터 비교를 후속 과제로 설계</p></div>
+    </div>
+    <div class="p-body one">
+      <ul class="tasks">
+        <li><span class="ck">✓</span><div><b>하이퍼볼릭 임베딩</b><p>Exponential map으로 임베딩하고 거리 기반 유사도 계산</p><div class="chips"><span class="chip">기하</span><span class="chip">군집</span></div></div></li>
+        <li><span class="ck">✓</span><div><b>군집 결과 비교</b><p>예제 데이터에서 기존 유사도와 하이퍼볼릭 유사도의 SymNMF 군집 결과를 비교</p><div class="chips"><span class="chip">R</span><span class="chip">군집 평가</span></div></div></li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section id="skills">
+  <div class="duo">
+    <div class="card">
+      <h3>기술 · 방법론</h3>
+      <div class="sk">
+        <div><p>통계 모델링</p><div><span class="chip g">포아송·음이항 모형</span><span class="chip g">최대가능도 추정</span><span class="chip">시뮬레이션 설계</span><span class="chip">모형 비교·평가</span></div></div>
+        <div><p>행렬 분해 · 군집</p><div><span class="chip g">NMF</span><span class="chip">MM 알고리즘</span><span class="chip">스펙트럴 군집</span><span class="chip">그래프 군집</span></div></div>
+        <div><p>언어</p><div><span class="chip g">Python (주력)</span><span class="chip">R</span><span class="chip">MATLAB</span></div></div>
+        <div><p>파고 프로젝트 스택</p><div><span class="chip">Django</span><span class="chip">Airflow</span><span class="chip">Spark</span><span class="chip">Kafka</span><span class="chip">PostgreSQL</span><span class="chip">Vue 3</span></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>학력 · 교육</h3>
+      <ol class="tl">
+        <li class="on"><time>2026.07 – 진행 중</time>SSAFY</li>
+        <li><time>2023.03 – 2025.02</time>부산대학교 통계학과 석사</li>
+        <li><time>2017.03 – 2023.02</time>부산대학교 통계학과 학사</li>
+      </ol>
+      <h3 class="h-cert">자격</h3>
+      <ul class="certs">
+        <li><b>빅데이터분석기사</b><span>한국데이터산업진흥원</span></li>
+        <li><b>AICE Associate</b><span>KT · 한국경제신문</span></li>
+        <li><b>SQLD</b><span>한국데이터산업진흥원</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer><span>© 2026 이정훈</span><span>마지막 수정 2026.12</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const ACC='#0e7c66', GRAY='#cfd3cf', DARK='#9aa29d', TXT='#5f6862', GRID='#ece9e1';
+const M=['P-NMF','NB-NMF','NBN-NMF','NBQ-NMF'];
+const t=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="12" fill="${TXT}" font-family="IBM Plex Sans KR,sans-serif" ${o}>${s}</text>`;
+const grid=(L,R,y,vals)=>vals.map(g=>`<line x1="${L}" x2="${R}" y1="${y(g)}" y2="${y(g)}" stroke="${GRID}"/>`+t(L-8,y(g)+4,g.toFixed(1),'text-anchor="end"')).join('');
+
+function bar(){
+  const G=[['몰린 패턴',[.994,.997,.788,.997]],['퍼진 패턴',[.605,.641,.569,.743]],['섞인 패턴',[.614,.737,.751,.767]]];
+  const L=40,R=510,T=46,B=212,lo=.4,y=v=>B-(v-lo)/(1-lo)*(B-T);
+  let s=grid(L,R,y,[.4,.6,.8,1]);
+  const gw=(R-L)/3,bw=24,gap=6;
+  G.forEach(([n,v],k)=>{
+    const x0=L+k*gw+(gw-4*bw-3*gap)/2;
+    v.forEach((p,i)=>{s+=`<rect x="${x0+i*(bw+gap)}" y="${y(p)}" width="${bw}" height="${B-y(p)}" rx="3" fill="${i==3?ACC:GRAY}"/>`;});
+    s+=t(L+k*gw+gw/2,B+22,n,'text-anchor="middle"');
+    s+=`<text x="${x0+3*(bw+gap)+bw/2}" y="${y(v[3])-7}" text-anchor="middle" font-size="12" font-weight="600" font-family="IBM Plex Mono,monospace" fill="${ACC}">${v[3].toFixed(3)}</text>`;
+  });
+  s+=`<rect x="${L}" y="4" width="10" height="10" rx="2" fill="${ACC}"/>`+t(L+15,13,'NBQ-NMF (제안)')+`<rect x="${L+130}" y="4" width="10" height="10" rx="2" fill="${GRAY}"/>`+t(L+145,13,'기존 3가지');
+  return [s,'환자마다 흩어짐 정도가 다른 조건 · 데이터셋 30개 평균 코사인 유사도(1 = 완전 일치)'];
+}
+function line(){
+  const A=['0.1','0.5','1','2','3','5','7','10','15'];
+  const F=[[.492,.605,.666,.738,.790,.840,.866,.898,.927],[.573,.678,.729,.802,.844,.887,.908,.931,.949],[.474,.625,.731,.803,.844,.887,.906,.931,.948],[.470,.675,.729,.801,.843,.887,.907,.931,.947]];
+  const L=40,R=440,T=24,B=208,x=i=>L+i*(R-L)/(A.length-1),y=v=>T+(.98-v)/(.98-.44)*(B-T);
+  let s=grid(L,R,y,[.5,.6,.7,.8,.9]);
+  A.forEach((a,i)=>{s+=t(x(i),B+20,a,'text-anchor="middle"');});
+  s+=t((L+R)/2,B+38,'α (클수록 덜 흩어짐)','text-anchor="middle"');
+  const col=[DARK,GRAY,GRAY,ACC];
+  [0,1,2,3].forEach(k=>{s+=`<polyline fill="none" stroke="${col[k]}" stroke-width="${k==3?3:2}" stroke-linejoin="round" ${k==2?'stroke-dasharray="5 4"':''} points="${F[k].map((p,i)=>x(i)+','+y(p)).join(' ')}"/>`;});
+  s+=t(R+8,y(.948)-2,'음이항 3종');
+  s+=t(R+8,y(.927)+20,'P-NMF');
+  return [s,'고르게 퍼진 패턴 · 모든 환자에 같은 α. 흩어짐이 있으면 기존 포아송 방식(P-NMF)이 가장 낮음'];
+}
+const SBS1=[0.0009,0.0023,0.0002,0.0013,0.0003,0.0018,0.0001,0,0.0016,0.0003,0.0006,0,0.0001,0.0025,0,0,0.0019,0.0012,0.0001,0.0011,0,0.0001,0.0004,0,0,0.0002,0.0002,0,0,0.0002,0.0001,0.0016,0.025,0.0063,0.3651,0.0096,0.002,0.0003,0.196,0.0002,0.0044,0.0001,0.218,0,0.0011,0,0.11,0,0.0008,0.0022,0.0011,0.0002,0,0.0004,0.0003,0.0003,0.0001,0.0001,0.0002,0.0003,0.0067,0,0,0.0023,0.0011,0.003,0.0001,0.0057,0,0.0025,0.0004,0,0.0011,0.0019,0.0012,0.0001,0.0003,0.0034,0.0004,0.0043,0.0002,0.0002,0.0003,0.0001,0,0.0002,0.0001,0.0002,0,0,0.0003,0,0,0.0001,0.0006,0];
+const SBS3=[0.0208,0.0165,0.0018,0.0122,0.0225,0.0253,0.0025,0.0154,0.0071,0.0109,0.0014,0.01,0.0084,0.0168,0.0014,0.01,0.0197,0.0117,0.0003,0.0174,0.0193,0.0141,0.0015,0.0223,0.0127,0.0086,0.0024,0.0147,0.0133,0.0203,0.0005,0.0235,0.0142,0.0124,0.0026,0.0121,0.0161,0.0202,0.0022,0.023,0.0164,0.0134,0.0005,0.0113,0.0058,0.0133,0.001,0.0082,0.0055,0.0072,0.0096,0.0061,0.0079,0.0178,0.0132,0.0127,0.0071,0.0075,0.0116,0.0123,0.0065,0.0105,0.0067,0.013,0.0165,0.0078,0.0123,0.0173,0.0088,0.0145,0.0101,0.0158,0.01,0.0056,0.0109,0.0102,0.0152,0.009,0.0069,0.0139,0.004,0.0026,0.0063,0.004,0.0044,0.007,0.0107,0.007,0.0044,0.0023,0.0109,0.0058,0.0073,0.0063,0.0081,0.0105];
+function sig(){
+  const W=520,bw=W/96,h=78,SUB=['C>A','C>G','C>T','T>A','T>C','T>G'];let s='';
+  SUB.forEach((n,k)=>{s+=`<rect x="${k*16*bw}" y="0" width="${16*bw-3}" height="16" rx="3" fill="${k%2?'#d7ebe4':'#eef6f3'}"/>`+`<text x="${k*16*bw+8*bw}" y="12" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="${TXT}">${n}</text>`;});
+  [['SBS1 · 몇 곳에 몰린 패턴 (쉬움)',SBS1,46],['SBS3 · 고르게 퍼진 패턴 (어려움)',SBS3,160]].forEach(([n,v,y0])=>{
+    const m=Math.max(...v);
+    s+=`<text x="0" y="${y0-8}" font-size="12.5" font-weight="700" fill="#1d2521" font-family="IBM Plex Sans KR,sans-serif">${n}</text>`;
+    v.forEach((p,i)=>{const bh=Math.max(p/m*h,.7);s+=`<rect x="${(i*bw).toFixed(2)}" y="${(y0+h-bh).toFixed(2)}" width="${(bw-1.2).toFixed(2)}" height="${bh.toFixed(2)}" fill="${ACC}" fill-opacity="${Math.floor(i/16)%2?1:.6}"/>`;});
+    s+=`<line x1="0" x2="${W}" y1="${y0+h+.5}" y2="${y0+h+.5}" stroke="${GRID}"/>`;
+  });
+  return [s,'COSMIC v3.4 실제 시그니처 · 막대 하나가 96개 변이 유형 하나. 퍼진 패턴일수록 흩어짐 속에서 복원하기 어려움'];
+}
+const VIEWS={bar,line,sig}, svg=document.getElementById('viz'), cap=document.getElementById('cap');
+function show(k){const [s,c]=VIEWS[k]();svg.innerHTML=s;cap.textContent=c;}
+const tabs=[...document.querySelectorAll('.tabs button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));show(b.dataset.k);}));
+show('bar');
+
+document.getElementById('real').innerHTML=[.914,.909,.913,.911].map((v,i)=>`<div class="row${i==3?' q':''}"><span>${M[i]}</span><i style="width:${((v-.85)/.15*100).toFixed(1)}%"></i><em>${v.toFixed(3)}</em></div>`).join('')+'<small>10회 평균 코사인 유사도 · 막대는 0.85부터 시작</small>';
+
+document.getElementById('sim').innerHTML=[['연 변동성',[16.1,21.1,30.5],32],['최대 낙폭',[22.8,30.0,50.5],52]].map(([g,v,mx])=>`<div class="grp">${g} <span style="font-weight:400;color:${TXT}">· 짧을수록 좋음</span></div>`+['DiVER 최악','SPY','KODEX 200'].map((n,i)=>`<div class="row${i==0?' q':''}"><span>${n}</span><i style="width:${(v[i]/mx*100).toFixed(1)}%"></i><em>${g=='최대 낙폭'?'−':''}${v[i].toFixed(1)}%</em></div>`).join('')).join('');
+
+document.getElementById('rule').innerHTML=[['안정형',[12.3,8.9]],['중립형',[23.6,15.6]],['공격형',[33.0,21.6]]].map(([g,v])=>`<div class="grp">${g}</div>`+['바꾸기 전','바꾼 뒤'].map((n,i)=>`<div class="row${i?' q':''}"><span>${n}</span><i style="width:${(v[i]/35*100).toFixed(1)}%"></i><em>−${v[i].toFixed(1)}%</em></div>`).join('')).join('')+'<small>최대 낙폭 · 1,000만 원, 2개월 점검 · 짧을수록 좋음</small>';
+
+const mail=document.getElementById('mail'),toast=document.getElementById('toast');
+mail.addEventListener('click',e=>{
+  if(!navigator.clipboard)return;
+  e.preventDefault();
+  navigator.clipboard.writeText(mail.dataset.mail).then(()=>{toast.textContent=mail.dataset.mail+' 복사됨';toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1600);},()=>{location.href=mail.href;});
+});
+}
+</script>
+</body>
+</html>
